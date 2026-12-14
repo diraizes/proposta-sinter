@@ -201,13 +201,13 @@ strong{font-weight:600}
 .mult-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
 .mult-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.85) 18%,rgba(255,255,255,0) 52%);z-index:1}
 .mult-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0) 45%);z-index:1}
-.bubbles{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,2vw,26px);padding:30px 16px 0}
-.bubble{width:clamp(180px,20vw,232px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;color:var(--ink)}
+.bubbles{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,2vw,26px);padding:56px 16px 0}
+.bubble{--s:clamp(200px,21vw,250px);width:var(--s);height:var(--s);min-width:var(--s);min-height:var(--s);flex:none;box-sizing:border-box;overflow:hidden;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;color:var(--ink)}
 .bubble.glass{background:rgba(255,255,255,.42);border-color:rgba(255,255,255,.7)}
-.bubble.tall{aspect-ratio:auto;height:clamp(250px,27vw,320px);border-radius:var(--r-pill);margin-top:-30px}
+.bubble.tall{--s:clamp(224px,23.5vw,280px);margin-top:-30px}
 .bubble small{font-size:11.5px;color:rgba(0,0,0,.55)}
 .bubble h3{font-weight:600;font-size:clamp(19px,1.9vw,24px);letter-spacing:-.025em;line-height:1.15;margin:4px 0 8px}
-.bubble p{font-size:12.5px;line-height:1.45;color:rgba(0,0,0,.7);max-width:20ch}
+.bubble p{font-size:12.5px;line-height:1.45;color:rgba(0,0,0,.7);max-width:18ch}
 .bubble.neon-b{background:var(--neon);border:0}
 .mult-caption{position:absolute;z-index:2;left:0;right:0;bottom:28px;text-align:center;color:#fff;font-size:14px;font-weight:500;padding:0 20px}
 
@@ -488,6 +488,7 @@ table.compare{width:100%;min-width:820px;border-collapse:separate;border-spacing
 .compare td.d{background:var(--ink);color:#fff;font-weight:500;border-bottom-color:rgba(255,255,255,.1)}
 .compare tr:last-child td.d{border-radius:0 0 18px 18px}
 .compare tr:last-child td{border-bottom:0}
+.compare td.d.no{color:rgba(255,255,255,.4);font-weight:400}
 .compare .y{color:var(--ink);font-weight:600}
 .compare .no{color:rgba(0,0,0,.28)}
 .compare .tbd{color:rgba(0,0,0,.45);font-style:italic;font-size:13px}
@@ -590,7 +591,9 @@ table.compare{width:100%;min-width:820px;border-collapse:separate;border-spacing
   .gallery{grid-auto-rows:190px}
   .g1{grid-column:span 12}.g2,.g3,.g4,.g5{grid-column:span 6}.g6{grid-column:span 12}.g7,.g8{grid-column:span 6}
   .bubbles{flex-direction:column;align-items:center}
-  .bubble.tall{margin-top:0;height:auto;aspect-ratio:1;border-radius:50%}
+  .bubble,.bubble.tall{--s:230px;margin-top:0}
+  .bubbles{padding-top:30px}
+  .bubble.glass{background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.08);box-shadow:0 24px 50px -28px rgba(0,0,0,.35)}
   .mult-stage{min-height:0;padding-bottom:90px}
   .mult-stage::before{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.6) 40%,rgba(255,255,255,0) 75%)}
   .phone-wrap{order:2}
@@ -682,7 +685,7 @@ table.compare{width:100%;min-width:820px;border-collapse:separate;border-spacing
   <div class="hero-widgets" aria-hidden="true">
     <div class="widget"><div><small>Próxima edição</small><b>600 congressistas esperados</b></div><span class="mini-pill">3ª edição</span></div>
     <div class="widget" style="display:block"><small>2ª edição</small><b>370 congressistas e 29 expositores</b><div class="bar"><i style="width:62%"></i></div></div>
-    <div class="widget"><div><small>Local</small><b>Centro de Eventos Pantanal</b></div></div>
+    <div class="widget"><div><small>Local</small><b>Local a confirmar</b></div></div>
   </div>
 
   <div class="hero-body">
@@ -690,7 +693,7 @@ table.compare{width:100%;min-width:820px;border-collapse:separate;border-spacing
       <span class="tag"><span class="dot"></span>Proposta comercial</span>
       <!-- EDITAR: data do evento -->
       <span class="tag">Data em breve</span>
-      <span class="tag">Cuiabá, MT</span>
+      <span class="tag">Local a confirmar</span>
     </div>
     <h1 class="h1">
       <span class="ln">3ª Jornada de</span>
@@ -762,8 +765,8 @@ table.compare{width:100%;min-width:820px;border-collapse:separate;border-spacing
       <div class="ed"><div class="top"><span class="icb"><svg class="ic"><use href="#i-bag"/></svg></span></div><div><h3>Bolsa-brinde e backdrop</h3><p>Sua logo na mão de cada participante e em todas as fotos.</p></div></div>
       <div class="ed"><div class="top"><span class="icb"><svg class="ic"><use href="#i-mic"/></svg></span></div><div><h3>Espaço no Sintercast</h3><p>Seus especialistas no podcast oficial do evento.</p></div></div>
       <div class="ed"><div class="top"><span class="icb"><svg class="ic"><use href="#i-share"/></svg></span></div><div><h3>Divulgação completa</h3><p>Antes, durante e depois, nas redes do SINTER-MT.</p></div></div>
-      <div class="ed"><div class="top"><span class="icb"><svg class="ic"><use href="#i-dinner"/></svg></span></div><div><h3>Relacionamento</h3><p>Jantar com os mentores e experiências exclusivas.</p></div></div>
-      <div class="ed"><div class="top"><span class="icb"><svg class="ic"><use href="#i-cal"/></svg></span></div><div><h3>3 dias de evento</h3><p>No Centro de Eventos Pantanal, em Cuiabá.</p></div></div>
+      <div class="ed"><div class="top"><span class="icb"><svg class="ic"><use href="#i-dinner"/></svg></span></div><div><h3>Relacionamento</h3><p>Jantar exclusivo com os mentores da Jornada.</p></div></div>
+      <div class="ed"><div class="top"><span class="icb"><svg class="ic"><use href="#i-cal"/></svg></span></div><div><h3>3 dias de evento</h3><p>Local a confirmar.</p></div></div>
     </div>
   </div>
 </section>
@@ -1118,7 +1121,7 @@ table.compare{width:100%;min-width:820px;border-collapse:separate;border-spacing
     <div class="plans-top">
       <span class="tag">Expositores e patrocinadores</span>
       <h2 class="h2" style="margin-top:22px">Escolha o tamanho da <span class="neon">sua presença.</span></h2>
-      <p class="p">Cinco formatos de participação, do apoio institucional ao protagonismo total. Todas as cotas podem ser ajustadas em uma conversa com a nossa equipe.</p>
+      <p class="p">Quatro formatos de participação, do apoio institucional ao protagonismo total. Todas as cotas podem ser ajustadas em uma conversa com a nossa equipe.</p>
     </div>
 
     <div class="drawer">
@@ -1133,42 +1136,41 @@ table.compare{width:100%;min-width:820px;border-collapse:separate;border-spacing
       <table class="compare">
         <caption>O que muda de uma cota para outra</caption>
         <thead>
-          <tr><th scope="col">Benefício</th><th scope="col" class="d">Diamond</th><th scope="col">Master</th><th scope="col">Gold</th><th scope="col">Silver</th><th scope="col">Apoio</th></tr>
+          <tr><th scope="col">Benefício</th><th scope="col" class="d">Diamond</th><th scope="col">Gold</th><th scope="col">Silver</th><th scope="col">Apoio</th></tr>
         </thead>
         <tbody>
-          <tr><td>Espaço de stand</td><td class="d">8x6 m, área premium vermelha</td><td>6x4 m, área premium</td><td>4x2 m, área premium</td><td class="tbd">a definir</td><td class="no">Não</td></tr>
-          <tr><td>Ingressos para a equipe</td><td class="d">5, nos três dias</td><td>4, acesso total</td><td>4, acesso total</td><td class="tbd">a definir</td><td class="no">Não</td></tr>
-          <tr><td>Ingressos para clientes</td><td class="d">20 Standard</td><td>15</td><td>5</td><td class="tbd">a definir</td><td class="no">Não</td></tr>
-          <tr><td>Palestra no palco principal</td><td class="d">2 de 50 min</td><td>1 de 50 min</td><td class="no">Não</td><td class="tbd">a definir</td><td class="no">Não</td></tr>
-          <tr><td>Indicação de palestrantes</td><td class="d">Até 3</td><td class="no">Não</td><td class="no">Não</td><td class="tbd">a definir</td><td class="no">Não</td></tr>
-          <tr><td>Vídeo no telão</td><td class="d">Até 45 s</td><td>Até 30 s</td><td class="no">Não</td><td class="tbd">a definir</td><td class="no">Não</td></tr>
-          <tr><td>Logo no backdrop</td><td class="d">Em destaque</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td>Seção “Apoio”</td></tr>
-          <tr><td>Logo na bolsa-brinde</td><td class="d">Sim</td><td class="y">Sim</td><td class="no">Não</td><td class="tbd">a definir</td><td class="no">Não</td></tr>
-          <tr><td>Logo em todos os materiais oficiais</td><td class="d">Sim</td><td class="no">Não</td><td class="no">Não</td><td class="tbd">a definir</td><td class="no">Não</td></tr>
-          <tr><td>Jantar com os mentores</td><td class="d">Patrocinador e palestrantes</td><td>Para 6 pessoas</td><td class="no">Não</td><td class="tbd">a definir</td><td class="no">Não</td></tr>
-          <tr><td>Hospedagem</td><td class="d">3 noites, suíte casal</td><td class="no">Não</td><td class="no">Não</td><td class="tbd">a definir</td><td class="no">Não</td></tr>
-          <tr><td>Passeio na Chapada dos Guimarães</td><td class="d">Privativo</td><td class="no">Não</td><td class="no">Não</td><td class="tbd">a definir</td><td class="no">Não</td></tr>
-          <tr class="total"><td>Investimento</td><td class="d">R$ 56.000</td><td>R$ 29.000</td><td>R$ 12.900</td><td class="tbd">em breve</td><td>R$ 3.900</td></tr>
+          <tr><td>Espaço de stand</td><td class="d">8x6 m, área premium vermelha</td><td>6x4 m</td><td>4x2 m</td><td class="no">Não</td></tr>
+          <tr><td>Ingressos para a equipe</td><td class="d">5, nos três dias</td><td>5</td><td>3</td><td class="no">Não</td></tr>
+          <tr><td>Ingressos Standard para o público</td><td class="d">20</td><td class="no">Não</td><td class="no">Não</td><td class="no">Não</td></tr>
+          <tr><td>Palestras</td><td class="d">2 de 50 min, palco principal</td><td>2 de 40 min</td><td>2 de 30 min</td><td class="no">Não</td></tr>
+          <tr><td>Indicação de palestrantes</td><td class="d">Até 3</td><td>Até 2</td><td class="no">Não</td><td class="no">Não</td></tr>
+          <tr><td>Vídeo institucional</td><td class="d">60 s no telão</td><td>1 min 30 s</td><td>45 s</td><td class="no">Não</td></tr>
+          <tr><td>Logo no backdrop</td><td class="d">Em destaque</td><td class="y">Sim</td><td class="y">Sim</td><td>Seção “Apoio”</td></tr>
+          <tr><td>Logo na bolsa-brinde</td><td class="d">Sim</td><td class="no">Não</td><td class="no">Não</td><td class="no">Não</td></tr>
+          <tr><td>Logo no kit press</td><td class="d no">Não</td><td class="y">Sim</td><td class="no">Não</td><td class="no">Não</td></tr>
+          <tr><td>Logo nos materiais oficiais</td><td class="d">Todos</td><td>Todos</td><td>Sim</td><td class="no">Não</td></tr>
+          <tr><td>Jantar exclusivo</td><td class="d">Com os mentores da Jornada</td><td class="y">Sim</td><td class="y">Sim</td><td class="no">Não</td></tr>
+          <tr class="total"><td>Investimento</td><td class="d">R$ 25.000</td><td>R$ 15.000</td><td>R$ 10.000</td><td>R$ 3.900</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="extras">
       <div class="diamond-only">
-        <span class="tag" style="border-color:rgba(0,0,0,.25);color:var(--ink)">Exclusivo da cota Diamond</span>
+        <span class="tag" style="border-color:rgba(0,0,0,.25);color:var(--ink)">Destaques da cota Diamond</span>
         <h3 style="margin-top:20px">Uma experiência que a sua marca não encontra em outro evento do estado.</h3>
         <div class="do-grid">
-          <div><svg class="ic"><use href="#i-hotel"/></svg><strong>3 noites de hotel</strong><span>Suíte casal em hotel próximo ao evento.</span></div>
+          <div><svg class="ic"><use href="#i-store"/></svg><strong>Stand 8x6 m</strong><span>Na área premium vermelha, em localização privilegiada.</span></div>
           <div><svg class="ic"><use href="#i-dinner"/></svg><strong>Jantar com os mentores</strong><span>Para o patrocinador, seus palestrantes e os mentores da Jornada.</span></div>
-          <div><svg class="ic"><use href="#i-mountain"/></svg><strong>Chapada dos Guimarães</strong><span>Passeio privativo com guias experientes, na segunda-feira após o evento.</span></div>
-          <div><svg class="ic"><use href="#i-speaker"/></svg><strong>Até 3 palestrantes</strong><span>Após aprovação do comitê científico. Hospedagem por conta do evento, passagens por conta do patrocinador.</span></div>
+          <div><svg class="ic"><use href="#i-yt"/></svg><strong>Vídeo de 60 segundos</strong><span>No telão, nos intervalos principais.</span></div>
+          <div><svg class="ic"><use href="#i-speaker"/></svg><strong>Até 3 palestrantes</strong><span>Com aprovação do comitê científico.</span></div>
         </div>
       </div>
       <div class="pay-col">
         <div class="pay">
           <span class="tag">Formas de pagamento</span>
           <p class="big">15% <small>de desconto no Pix à vista na cota Diamond</small></p>
-          <p style="margin-top:14px"><strong>Master, Gold, Silver e Apoio:</strong> 10% de desconto no Pix à vista.<br><strong>Todas as cotas:</strong> cartão de crédito em até 4x.</p>
+          <p style="margin-top:14px"><strong>Gold, Silver e Apoio:</strong> 10% de desconto no Pix à vista.<br><strong>Todas as cotas:</strong> cartão de crédito em até 4x.</p>
         </div>
         <div class="custom">
           <b>Quer um formato sob medida?</b>
@@ -1189,10 +1191,9 @@ table.compare{width:100%;min-width:820px;border-collapse:separate;border-spacing
       <div class="place-info">
         <span class="tag" style="align-self:flex-start">Local do evento</span>
         <div>
-          <h3 class="h3">Centro de Eventos <span class="neon">Pantanal</span></h3>
-          <p class="p" style="margin-top:12px;font-size:15px">Um dos principais centros de eventos de Mato Grosso, com estrutura para um público maior, uma feira de expositores ampliada e programação simultânea.</p>
+          <h3 class="h3">Local <span class="neon">a confirmar</span></h3>
+          <p class="p" style="margin-top:12px;font-size:15px">O local da 3ª Jornada será divulgado em breve. Fale com a nossa equipe para receber a confirmação em primeira mão.</p>
         </div>
-        <address><svg class="ic"><use href="#i-pin"/></svg>Av. Bernardo Antônio de Oliveira Neto, s/n, Jardim Santa Marta, Cuiabá/MT</address>
       </div>
       <ol class="steps">
         <li><span class="n">1</span><div><strong>Fale com a nossa equipe</strong><span>Pelo WhatsApp, com a cota que mais combina com você.</span></div></li>
@@ -1232,7 +1233,7 @@ table.compare{width:100%;min-width:820px;border-collapse:separate;border-spacing
     <div class="faq" style="margin-top:0">
       <details><summary>Posso montar um pacote diferente das cotas?<span class="round"><svg class="ic"><use href="#i-plus"/></svg></span></summary><p>Sim. Todas as cotas podem ser ajustadas, e também montamos um formato sob medida de acordo com os objetivos da sua marca.</p></details>
       <details><summary>Quais são as formas de pagamento?<span class="round"><svg class="ic"><use href="#i-plus"/></svg></span></summary><p>Pix à vista com 15% de desconto na cota Diamond e 10% nas demais, ou cartão de crédito em até 4x.</p></details>
-      <details><summary>Posso indicar palestrantes da minha marca?<span class="round"><svg class="ic"><use href="#i-plus"/></svg></span></summary><p>Na cota Diamond, você indica até 3 palestrantes, que passam pela aprovação do comitê científico. A hospedagem fica por conta do evento e as passagens aéreas por conta do patrocinador. Na Master, a marca tem uma palestra de 50 minutos.</p></details>
+      <details><summary>Posso indicar palestrantes da minha marca?<span class="round"><svg class="ic"><use href="#i-plus"/></svg></span></summary><p>Sim. Na cota Diamond, você indica até 3 palestrantes, que passam pela aprovação do comitê científico. Na Gold, até 2 palestrantes.</p></details>
       <details><summary>A minha marca aparece no Sintercast?<span class="round"><svg class="ic"><use href="#i-plus"/></svg></span></summary><p>Na 3ª edição, o podcast terá espaço para marcas parceiras e seus especialistas. Fale com a equipe para entender como isso entra no seu pacote.</p></details>
       <details><summary>Quantas cotas Diamond existem?<span class="round"><svg class="ic"><use href="#i-plus"/></svg></span></summary><p>As vagas da cota Diamond são limitadas. Consulte a disponibilidade com a nossa equipe.</p></details>
     </div>
@@ -1289,19 +1290,15 @@ const CONFIG = {
 };
 
 const COTAS = [
-  { id:"diamond", nome:"Diamond", resumo:"Protagonismo absoluto", preco:"R$ 56.000", selo:"Vagas limitadas",
+  { id:"diamond", nome:"Diamond", resumo:"Protagonismo absoluto", preco:"R$ 25.000", selo:"Vagas limitadas",
     desc:"O conjunto de benefícios mais completo e exclusivo da 3ª Jornada: máxima visibilidade, conforto e experiências diferenciadas.",
-    itens:["Stand 8x6 m na área premium vermelha, em localização privilegiada","2 palestras de 50 min no palco principal","Indicação de até 3 palestrantes, com aprovação do comitê científico","5 ingressos para a equipe atuar no stand nos três dias","20 ingressos Standard para distribuir ao seu público","Vídeo institucional de até 45 s no telão nos intervalos principais","Logo em destaque no backdrop e na bolsa-brinde","Logomarca em todos os materiais oficiais","3 noites em suíte casal no hotel próximo ao evento","Jantar exclusivo com os mentores da Jornada","Passeio privativo na Chapada dos Guimarães"] },
-  { id:"master", nome:"Master", resumo:"Alta exposição e palco", preco:"R$ 29.000",
-    desc:"Para marcas que querem alta exposição, palco e relacionamento próximo com quem lidera o setor.",
-    itens:["Stand 6x4 m na área premium","Palestra de 50 min","4 ingressos de acesso total para a equipe","15 ingressos para clientes","Logo no backdrop e na bolsa-brinde","Vídeo de até 30 s no telão","Jantar exclusivo para 6 pessoas com os mentores"] },
-  { id:"gold", nome:"Gold", resumo:"Presença forte na feira", preco:"R$ 12.900",
+    itens:["Stand 8x6 m na área premium vermelha, em localização privilegiada","2 palestras de 50 min no palco principal","Indicação de até 3 palestrantes, com aprovação do comitê científico","5 ingressos para a equipe atuar no stand nos três dias","20 ingressos Standard para distribuir ao seu público","Vídeo institucional de 60 segundos no telão, nos intervalos principais","Logo em destaque no backdrop e na bolsa-brinde","Logomarca em todos os materiais oficiais","Jantar exclusivo com os mentores da Jornada"] },
+  { id:"gold", nome:"Gold", resumo:"Presença forte na feira", preco:"R$ 15.000",
     desc:"Para marcas que querem presença forte na feira e contato direto com o público.",
-    itens:["Stand 4x2 m na área premium","4 ingressos de acesso total para a equipe","5 ingressos para clientes","Logo no backdrop"] },
-  /* EDITAR SILVER: troque preco, desc e itens quando tiver as informações */
-  { id:"silver", nome:"Silver", resumo:"Entrada estratégica", preco:"Em breve", embreve:true,
+    itens:["Stand 6x4 m","2 palestras de 40 min","Indicação de até 2 palestrantes","5 ingressos para a equipe de stand","Vídeo institucional de 1 minuto e 30 segundos","Logo no backdrop e no kit press","Logo em todos os materiais oficiais","Jantar exclusivo"] },
+  { id:"silver", nome:"Silver", resumo:"Entrada estratégica", preco:"R$ 10.000",
     desc:"Entrada estratégica na feira de expositores, para empresas que querem começar a se posicionar na saúde integrativa.",
-    itens:["Espaço na área de expositores","Ingressos para a equipe","Logo no backdrop","Detalhes com a nossa equipe"] },
+    itens:["Stand 4x2 m","2 palestras de 30 min","3 ingressos para a equipe de stand","Vídeo institucional de 45 segundos","Logo no backdrop e no material oficial","Jantar exclusivo"] },
   { id:"apoio", nome:"Apoio", resumo:"Marca associada ao evento", preco:"R$ 3.900",
     desc:"Para marcas que querem associar a sua imagem ao maior encontro de práticas integrativas de Mato Grosso.",
     itens:["Logo no backdrop de expositores, na seção “Apoio à realização”"] }
@@ -1324,13 +1321,13 @@ const detail = document.getElementById("planDetail");
 function showPlan(id){
   const c = COTAS.find(x => x.id === id);
   list.querySelectorAll(".plan").forEach(b => b.setAttribute("aria-selected", b.dataset.id === id ? "true" : "false"));
-  const msg = c.embreve ? "Olá! Quero saber os detalhes da cota " + c.nome + " da 3ª Jornada." : "Olá! Tenho interesse na cota " + c.nome + " da 3ª Jornada.";
+  const msg = "Olá! Tenho interesse na cota " + c.nome + " da 3ª Jornada.";
   detail.innerHTML =
     '<div class="dt"><div><div class="dn">' + c.nome + '</div><p class="dd">' + c.desc + '</p></div>' +
     (c.selo ? '<span class="tag neon-t">' + c.selo + '</span>' : '') + '</div>' +
     '<ul>' + c.itens.map(i => '<li>' + svg("i-check") + '<span>' + i + '</span></li>').join("") + '</ul>' +
-    '<div class="dp' + (c.embreve ? ' soon' : '') + '"><div><small>Investimento</small><b>' + c.preco + '</b></div>' +
-    '<a class="btn btn-neon" data-wa="' + msg + '" href="#">' + (c.embreve ? 'Consultar' : 'Quero essa cota') + '<span class="arr">' + svg("i-arr") + '</span></a></div>';
+    '<div class="dp"><div><small>Investimento</small><b>' + c.preco + '</b></div>' +
+    '<a class="btn btn-neon" data-wa="' + msg + '" href="#">' + 'Quero essa cota' + '<span class="arr">' + svg("i-arr") + '</span></a></div>';
   bindWa(detail);
 }
 COTAS.forEach((c, i) => {
